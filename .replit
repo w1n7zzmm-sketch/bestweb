@@ -1,0 +1,37 @@
+modules = ["nodejs-24", "postgresql-16"]
+
+[[artifacts]]
+id = "artifacts/api-server"
+
+[[artifacts]]
+id = "artifacts/mockup-sandbox"
+
+[deployment]
+router = "application"
+deploymentTarget = "autoscale"
+
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
+
+[workflows]
+runButton = "Project"
+
+[agent]
+stack = "PNPM_WORKSPACE"
+expertMode = true
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
+
+[userenv]
+
+[userenv.shared]
+DISCORD_CLIENT_ID = "1469322012228059309"
+DISCORD_REDIRECT_URI = "https://87cd8dd6-bc7d-4c29-9b59-359668757147-00-27yjqy8ucf5kj.riker.replit.dev/api/auth/discord/callback"
+FRONTEND_URL = "https://87cd8dd6-bc7d-4c29-9b59-359668757147-00-27yjqy8ucf5kj.riker.replit.dev"
+JWT_SECRET = "w1n7zz-jwt-41t0dow3q274npeh1ie8lm"
+
+[nix]
+channel = "stable-25_05"
